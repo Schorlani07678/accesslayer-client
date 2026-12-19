@@ -76,8 +76,7 @@ pull request page to confirm the text reads correctly. Maintainers may preview
 the page in a staging environment before merging.
 
 If you do have a local setup and want to preview, run `pnpm dev` and open the
-marketing page route once it is registered in the app router. This step is
-optional for copy contributors.
+marketing page at `/about`. This step is optional for copy contributors.
 
 ## Tips
 
