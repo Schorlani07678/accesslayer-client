@@ -6,6 +6,14 @@ import MediaKitPage from './pages/MediaKitPage';
 import PublicPressPage from './pages/PublicPressPage';
 import UnsubscribePage from './pages/UnsubscribePage';
 import MarketplacePage from './pages/MarketplacePage';
+import MarketingPage from './pages/MarketingPage';
+import WatchlistPage from './pages/WatchlistPage';
+import ScreenerPage from './pages/ScreenerPage';
+import BacktestPage from './pages/BacktestPage';
+import CollectionsPage from './pages/CollectionsPage';
+import CollectionDetailPage from './pages/CollectionDetailPage';
+import CreatorEarningsPage from './pages/CreatorEarningsPage';
+import FlaggedTradesPage from './pages/FlaggedTradesPage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
 import ReferralHoldsPage from './pages/ReferralHoldsPage';
 import CreatorDetailPage from './pages/CreatorDetailPage';
@@ -103,12 +111,32 @@ export const routes = [
 				element: withRouteErrorBoundary(<MarketplacePage />, 'Marketplace'),
 			},
 			{
+				path: '/about',
+				element: withRouteErrorBoundary(<MarketingPage />, 'About'),
+			},
+			{
+				path: '/watchlist',
+				element: withRouteErrorBoundary(<WatchlistPage />, 'Watchlist'),
+			},
+			{
 				path: '/bundles',
 				element: <BundlesPage />,
 			},
 			{
 				path: '/bundles/:id',
 				element: <BundleDetailPage />,
+			},
+			{
+				// Curated collections of creator keys (#1481).
+				path: '/collections',
+				element: withRouteErrorBoundary(<CollectionsPage />, 'Collections'),
+			},
+			{
+				path: '/collections/:slug',
+				element: withRouteErrorBoundary(
+					<CollectionDetailPage />,
+					'Collection detail'
+				),
 			},
 			{
 				path: '/discovery',
@@ -122,6 +150,11 @@ export const routes = [
 				// Key discovery feed with sort + category filters (#1113).
 				path: '/discovery/feed',
 				element: <KeyDiscoveryFeedPage />,
+			},
+			{
+				// Advanced key screener with AND-combined metric rules (#1454).
+				path: '/screener',
+				element: withRouteErrorBoundary(<ScreenerPage />, 'Key screener'),
 			},
 			{
 				// Key rental market: listings with fee, max days and collateral (#1360).
@@ -186,6 +219,14 @@ export const routes = [
 				element: withRouteErrorBoundary(
 					<CurveExplainerPage />,
 					'Bonding curve explainer'
+				),
+			},
+			{
+				// Hypothetical historical purchase simulator (#1473).
+				path: '/tools/backtest',
+				element: withRouteErrorBoundary(
+					<BacktestPage />,
+					'Backtest simulator'
 				),
 			},
 			{
@@ -309,6 +350,21 @@ export const routes = [
 				element: withRouteErrorBoundary(
 					<EarningsStreamPage />,
 					'Creator Earnings Stream'
+				),
+			},
+			{
+				// Creator earnings dashboard with per-stream claims (#1258).
+				path: '/creator/earnings',
+				element: withRouteErrorBoundary(
+					<CreatorEarningsPage />,
+					'Creator earnings'
+				),
+			},
+			{
+				path: '/creator/:id/earnings',
+				element: withRouteErrorBoundary(
+					<CreatorEarningsPage />,
+					'Creator earnings'
 				),
 			},
 			{
@@ -507,10 +563,7 @@ export const routes = [
 				path: '/admin/audit',
 				element: (
 					<AdminTwoFactorGuard>
-						{withRouteErrorBoundary(
-							<AuditLogPage />,
-							'Admin audit log'
-						)}
+						{withRouteErrorBoundary(<AuditLogPage />, 'Admin audit log')}
 					</AdminTwoFactorGuard>
 				),
 			},
@@ -521,6 +574,18 @@ export const routes = [
 						{withRouteErrorBoundary(
 							<ReferralHoldsPage />,
 							'Referral holds review'
+						)}
+					</AdminTwoFactorGuard>
+				),
+			},
+			{
+				// Admin review queue for flagged trades (#1326).
+				path: '/admin/flagged-trades',
+				element: (
+					<AdminTwoFactorGuard>
+						{withRouteErrorBoundary(
+							<FlaggedTradesPage />,
+							'Flagged trades'
 						)}
 					</AdminTwoFactorGuard>
 				),
