@@ -15,6 +15,8 @@ import CurrencySelector from '@/components/common/CurrencySelector';
 const navLinks = [
 	{ label: 'Marketplace', href: '/marketplace', external: false },
 	{ label: 'Discover', href: '/discovery', external: false },
+	{ label: 'Collections', href: '/collections', external: false },
+	{ label: 'Screener', href: '/screener', external: false },
 	{ label: 'Status', href: '/status', external: false },
 	{ label: 'Borrow', href: '/borrow', external: false },
 	{ label: 'About', href: '/about', external: false },
