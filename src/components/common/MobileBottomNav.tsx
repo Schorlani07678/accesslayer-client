@@ -27,7 +27,7 @@ const tabs: Tab[] = [
 	},
 	{
 		label: 'Watchlist',
-		href: '/following',
+		href: '/watchlist',
 		icon: <Bookmark className="size-5" aria-hidden="true" />,
 	},
 	{
@@ -54,12 +54,17 @@ export function MobileBottomNav() {
 	function isTabActive(tab: Tab): boolean {
 		if (tab.href === '/') {
 			// Only exact match for root to avoid matching everything
-			return pathname === '/' || (tab.matchPaths?.includes(pathname) ?? false);
+			return (
+				pathname === '/' || (tab.matchPaths?.includes(pathname) ?? false)
+			);
 		}
 		return (
 			pathname === tab.href ||
 			pathname.startsWith(tab.href + '/') ||
-			(tab.matchPaths?.some(p => pathname === p || pathname.startsWith(p + '/')) ?? false)
+			(tab.matchPaths?.some(
+				p => pathname === p || pathname.startsWith(p + '/')
+			) ??
+				false)
 		);
 	}
 

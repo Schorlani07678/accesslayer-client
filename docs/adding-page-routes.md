@@ -53,12 +53,12 @@ The component itself uses `export default function <Name>Page()` — not a named
 ```
 src/pages/
 ├── HomePage.tsx        // registered as '/'
-├── MarketingPage.tsx   // exists on disk, not yet registered
-├── LandingPage.tsx     // exists on disk, not yet registered
+├── MarketingPage.tsx   // registered as '/about'
+├── WatchlistPage.tsx   // registered as '/watchlist'
 └── NotFoundPage.tsx    // registered as '*' (catch-all)
 ```
 
-A few pages exist as files but are not currently wired into the router in `src/App.tsx`. They are kept on disk because they are planned routes waiting on the marketplace flows to land. If you need one of them live, follow this guide to register it like any other page.
+Every page file in `src/pages/` must be registered in `src/routes.tsx`. If a page is no longer used, remove it together with its tests and any hooks that only it used.
 
 ### What a page component looks like
 

@@ -3,10 +3,21 @@ import { useDebugDrawerStore } from '@/hooks/useDebugDrawerStore';
 
 const links = [
 	{ label: 'Marketplace', href: '/marketplace', external: false },
+	{ label: 'Collections', href: '/collections', external: false },
+	{ label: 'Screener', href: '/screener', external: false },
+	{ label: 'Backtest', href: '/tools/backtest', external: false },
 	{ label: 'Status', href: '/status', external: false },
 	{ label: 'About', href: '/about', external: false },
-	{ label: 'GitHub', href: 'https://github.com/accesslayerorg', external: true },
-	{ label: 'Telegram', href: 'https://t.me/c/accesslayerorg/', external: true },
+	{
+		label: 'GitHub',
+		href: 'https://github.com/accesslayerorg',
+		external: true,
+	},
+	{
+		label: 'Telegram',
+		href: 'https://t.me/c/accesslayerorg/',
+		external: true,
+	},
 ];
 
 export default function Footer() {
@@ -16,7 +27,11 @@ export default function Footer() {
 				<div className="flex flex-col items-start justify-between gap-10 sm:flex-row sm:items-center">
 					{/* Brand */}
 					<div className="flex items-center gap-3">
-						<img src="/icons/logo.svg" alt="Access Layer" className="size-5 opacity-30 invert" />
+						<img
+							src="/icons/logo.svg"
+							alt="Access Layer"
+							className="size-5 opacity-30 invert"
+						/>
 						<span className="font-mono text-[12px] uppercase tracking-[0.08em] text-gray-400">
 							Access Layer
 						</span>
